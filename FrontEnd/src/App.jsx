@@ -1,122 +1,67 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import  { useState } from "react";
+import Navbar from "./components/Navbar";
+import HeroContent from "./components/HeroContent";
+import ImageDropzone from "./components/ImageDropZone";
+import HelpButton from "./components/HelpButton";
+import { ProductPriceComparison } from "./components/ProductPriceComparison";
+import MainAdvisorComponent from "./components/MainAdvisorComponete";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  const handleImageSelect = (file) => {
+    setSelectedFile(file);
+    if (file) {
+      // Trigger your product search / price comparison pipeline here
+      console.log("Selected image for search:", file);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div id="top" className="min-h-screen flex flex-col bg-[#f8f9f8]">
+      <Navbar
+        savedCount={0}
+        onSavedClick={() => console.log("Open saved items")}
+        onSignInClick={() => console.log("Open sign in modal")}
+      />
+
+      {/* Hero Section with Warm Peach-to-Sage Gradient */}
+      <main className="flex-3 flex flex-col">
+        <section
+          className="flex-1 flex items-center py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-10"
+          style={{
+            background:
+              "radial-gradient(circle at 12% 20%, #f5c9b3 0%, rgba(245, 201, 179, 0.45) 38%, transparent 68%), linear-gradient(125deg, #f7d9c8 0%, #f5e6dc 48%, #dce5dc 100%)",
+          }}
         >
-          Count is {count}
-        </button>
-      </section>
+          <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <HeroContent />
+            </div>
 
-      <div className="ticks"></div>
+            <div className="lg:col-span-6">
+              <ImageDropzone onImageSelect={handleImageSelect} />
+            </div>
+          </div>
+        </section>
+        <section>
+                <ProductPriceComparison />
+        </section>
+        <section>
+          <MainAdvisorComponent/>
+        </section>
+      
+       
+              
+      </main>
+  
+        
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+
+
+      <HelpButton onClick={() => console.log(selectedFile)} />
+        
+    </div>
+  );
 }
-
-export default App
